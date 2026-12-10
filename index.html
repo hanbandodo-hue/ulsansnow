@@ -365,6 +365,22 @@ table{border-collapse:collapse;width:100%}
 .ph-grid img{width:100%;height:auto;border-radius:10px}
 .ph-grid b{display:block;margin-top:6px;font-weight:500}
 .ph-grid small{color:var(--muted);font-size:14px}
+.ph-grid a.u img{aspect-ratio:4/3;object-fit:cover}
+.bd-s{margin-left:auto}
+.bd-w{min-height:44px;padding:8px 18px}
+.bd-err{margin:0 0 12px;padding:10px 14px;border-radius:10px;background:var(--paper);color:var(--berry);font-weight:700}
+.wr{display:grid;gap:14px;padding:18px 4px 4px}
+.wr label,.bd-del label{display:grid;gap:6px;font-weight:700}
+.wr input,.wr textarea,.bd-del input{width:100%;min-height:46px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 12px;font-weight:400;font-size:16px}
+.wr textarea{min-height:180px;resize:vertical;line-height:1.6}
+.wr input[type=file]{padding:9px 10px}
+.wr-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.wr-pv{max-width:100%;max-height:320px;border-radius:10px;justify-self:start}
+.wr-msg{min-height:1.4em;margin:0;color:var(--berry);font-weight:700}
+.wr .memo{margin:0;color:var(--muted);font-size:15px;line-height:1.6}
+.bd-del{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;justify-content:flex-end;margin-top:12px}
+.bd-del label{flex:0 1 220px}
+.bd-del .wr-msg{flex-basis:100%;text-align:right}
 
 /* 찾기·크게 보기·알림 */
 dialog{border:0;padding:0;background:transparent;max-width:100%;max-height:100%}
@@ -1055,8 +1071,91 @@ $$('canvas.snow').forEach(letItSnow);
   paint();
 }
 
-/* 게시판: 공지·사진은 고정 글. 글쓰기는 서버를 붙일 때 다시 연다 */
-const posts=k=>k==='notice'?NOTICES:k==='photo'?GALLERY:[];
+/* 게시판: 공지는 고정 글. 자유·사진게시판은 방문자 글이 바로 올라간다(수파베이스, 2026-12-10 형 '바로 올림') */
+const SB_URL='https://zgmerrgoivjdtuoijrbm.supabase.co',SB_KEY='sb_publishable_PaC_CokMPI2d7aqnkLW9iQ_1l1DAEii',SB_BUCKET='snow-photos';
+const UP={free:{list:null,at:0,err:false},photo:{list:null,at:0,err:false}};
+const sbRpc=async(fn,args)=>{
+  const r=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)});
+  const j=await r.json().catch(()=>null);
+  if(!r.ok)throw new Error((j&&j.message)||'net');
+  return j;
+};
+const photoUrl=n=>`${SB_URL}/storage/v1/object/public/${SB_BUCKET}/${n}`;
+const kstDay=t=>new Date(new Date(t).getTime()+9*3600e3).toISOString().slice(0,10);
+async function loadUser(k,force){
+  const u=UP[k];
+  if(!force&&u.list&&Date.now()-u.at<30e3)return false;
+  try{
+    const rows=await sbRpc('snow_list',{p_board:k});
+    u.list=rows.map(r=>({id:'u'+r.id,uid:r.id,user:true,title:r.title,name:r.name,body:r.body||'',date:kstDay(r.created_at),img:r.photo?photoUrl(r.photo):null}));
+    u.err=false;
+  }catch{u.err=true;u.list=u.list||[]}
+  u.at=Date.now();
+  return true;
+}
+const posts=k=>k==='notice'?NOTICES:k==='photo'?[...(UP.photo.list||[]),...GALLERY]:k==='free'?(UP.free.list||[]):[];
+const WERR={too_many:'짧은 시간에 글을 여러 번 쓰셨어요. 10분 뒤에 다시 올려 주세요.',busy:'지금 글이 많이 몰렸어요. 잠시 뒤 다시 올려 주세요.',
+  bad_words:'쓸 수 없는 말이나 주소(링크)가 들어 있어요. 고쳐서 다시 올려 주세요.',bad_name:'이름을 1~20자로 적어 주세요.',
+  bad_name_official:'사무국·관리자처럼 운영하는 쪽으로 보이는 이름은 쓸 수 없어요.',bad_title:'제목을 1~60자로 적어 주세요.',
+  bad_body:'내용을 적어 주세요(2,000자까지).',bad_pw:'비밀번호를 4자 이상 적어 주세요.',no_photo:'사진을 골라 주세요.',
+  photo_read:'이 사진은 열 수 없어요. 다른 사진으로 해 주세요.',upload:'사진을 올리지 못했어요. 잠시 뒤 다시 해 주세요.'};
+const toastSay=m=>{const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(toastSay.t);toastSay.t=setTimeout(()=>t.hidden=true,2200)};
+const randName=()=>{const a=new Uint8Array(16);crypto.getRandomValues(a);return [...a].map(x=>x.toString(16).padStart(2,'0')).join('')+'.jpg'};
+async function shrink(file){
+  let src,w,h;
+  try{src=await createImageBitmap(file,{imageOrientation:'from-image'});w=src.width;h=src.height}
+  catch{src=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('photo_read'));i.src=URL.createObjectURL(file)});w=src.naturalWidth;h=src.naturalHeight}
+  if(!w||!h)throw new Error('photo_read');
+  const sc=Math.min(1,1600/Math.max(w,h)),c=document.createElement('canvas');
+  c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+  c.getContext('2d').drawImage(src,0,0,c.width,c.height);
+  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',0.82));
+  if(!b)throw new Error('photo_read');
+  return b;
+}
+function boardWrite(k){
+  const ph=k==='photo';
+  $('#bd-'+k).innerHTML=`<div class="art-h"><h3>${ph?'사진 올리기':'글쓰기'}</h3><p>올린 글은 바로 게시판에 보여요.</p></div>
+<form class="wr" data-w="${k}">
+<div class="wr-row"><label>이름<input name="name" maxlength="20" required autocomplete="nickname" placeholder="별명도 괜찮아요"></label><label>비밀번호<input name="pw" type="password" minlength="4" maxlength="30" required autocomplete="new-password" placeholder="글 지울 때 필요해요"></label></div>
+<label>제목<input name="title" maxlength="60" required></label>
+${ph?'<label>사진<input name="photo" type="file" accept="image/*" required></label><img class="wr-pv" hidden alt="고른 사진 미리 보기">':''}
+<label>내용${ph?' (적지 않아도 돼요)':''}<textarea name="body" maxlength="2000" rows="8"${ph?'':' required'}></textarea></label>
+<p class="memo">전화번호 같은 개인정보는 적지 마세요. 주소(링크)는 쓸 수 없어요.<br>욕설·광고나 다른 사람을 불편하게 하는 글과 사진은 사무국이 알리지 않고 지울 수 있어요.</p>
+<p class="wr-msg" role="status"></p>
+<div class="bd-acts"><a class="btn ghost" href="#${k}">취소</a><button class="btn">올리기</button></div>
+</form>`;
+}
+async function submitPost(f){
+  const k=f.dataset.w,btn=f.querySelector('button.btn'),msg=f.querySelector('.wr-msg'),d=new FormData(f);
+  btn.disabled=true;msg.textContent='올리는 중입니다…';
+  try{
+    let photo=null;
+    if(k==='photo'){
+      const file=d.get('photo');
+      if(!file||!file.size)throw new Error('no_photo');
+      const blob=await shrink(file);photo=randName();
+      const r=await fetch(`${SB_URL}/storage/v1/object/${SB_BUCKET}/${photo}`,{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'image/jpeg'},body:blob});
+      if(!r.ok)throw new Error('upload');
+    }
+    const id=await sbRpc('snow_write',{p_board:k,p_name:d.get('name'),p_title:d.get('title'),p_body:d.get('body')||'',p_photo:photo,p_pw:d.get('pw')});
+    await loadUser(k,true);
+    location.hash=`#${k}-u${id}`;
+  }catch(err){msg.textContent=WERR[err.message]||'올리지 못했어요. 잠시 뒤 다시 해 주세요.';btn.disabled=false}
+}
+async function delPost(f){
+  const [k,uid]=f.dataset.del.split(':'),msg=f.querySelector('.wr-msg'),btn=f.querySelector('button');
+  btn.disabled=true;msg.textContent='';
+  try{
+    const ok=await sbRpc('snow_delete',{p_id:+uid,p_pw:f.querySelector('input').value});
+    if(!ok){msg.textContent='비밀번호가 맞지 않아요.';btn.disabled=false;return}
+    const p=(UP[k].list||[]).find(x=>x.uid===+uid);
+    if(p&&p.img)fetch(`${SB_URL}/storage/v1/object/${SB_BUCKET}`,{method:'DELETE',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({prefixes:[p.img.split('/').pop()]})}).catch(()=>{});
+    await loadUser(k,true);
+    toastSay('글을 지웠어요.');
+    location.hash='#'+k;
+  }catch{msg.textContent='지우지 못했어요. 잠시 뒤 다시 해 주세요.';btn.disabled=false}
+}
 const bstate={notice:{q:'',p:1},photo:{q:'',p:1},free:{q:'',p:1},review:{q:'',p:1}};
 const PER=10;
 const searchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>';
@@ -1065,34 +1164,45 @@ function boardList(k){
   const box=$('#bd-'+k),st=bstate[k],all=posts(k).filter(p=>!st.q||(p.title+p.body).includes(st.q));
   const pages=Math.max(1,Math.ceil(all.length/PER));st.p=Math.min(st.p,pages);
   const rows=all.slice((st.p-1)*PER,st.p*PER);
-  const empty=`<div class="bd-empty"><b>${st.q?'찾는 글이 없습니다.':'아직 글이 없습니다.'}</b>${st.q?'다른 검색어를 넣어 주세요.':'축제 이야기는 인스타그램 DM <a href="https://www.instagram.com/snowfestival_ulsan/" target="_blank" rel="noopener">@snowfestival_ulsan</a> 으로 들려주세요.'}</div>`;
+  const u=UP[k];
+  const empty=u&&u.list===null?'<div class="bd-empty"><b>글을 불러오는 중입니다.</b></div>':`<div class="bd-empty"><b>${st.q?'찾는 글이 없습니다.':'아직 글이 없습니다.'}</b>${st.q?'다른 검색어를 넣어 주세요.':u?'첫 글을 남겨 주세요.':'축제 이야기는 인스타그램 DM <a href="https://www.instagram.com/snowfestival_ulsan/" target="_blank" rel="noopener">@snowfestival_ulsan</a> 으로 들려주세요.'}</div>`;
   let body;
   if(!rows.length)body=empty;
-  else if(k==='photo')body=`<div class="ph-grid">${rows.map(p=>`<a href="#photo-${p.id}"><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><b>${esc(p.title)}</b><small>${esc(p.name)} · ${p.date}</small></a>`).join('')}</div>`;
+  else if(k==='photo')body=`<div class="ph-grid">${rows.map(p=>`<a href="#photo-${p.id}"${p.user?' class="u"':''}><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><b>${esc(p.title)}</b><small>${esc(p.name)} · ${p.date}</small></a>`).join('')}</div>`;
   else body=`<table class="bd"><thead><tr><th>번호</th><th>제목</th><th>작성자</th><th>작성일</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td class="no num">${all.length-(st.p-1)*PER-i}</td><td class="tl"><a href="#${k}-${p.id}">${esc(p.title)}</a></td><td>${esc(p.author||p.name)}</td><td class="num">${p.date}</td></tr>`).join('')}</tbody></table>`;
   const pager=pages>1?`<div class="pager">${Array.from({length:pages},(_,i)=>`<button class="${i+1===st.p?'on':''}" data-pg="${i+1}">${i+1}</button>`).join('')}</div>`:'';
-  box.innerHTML=`<div class="bd-top"><span class="bd-count num">총 게시물 <b>${all.length}</b>건 · 쪽 <b>${st.p}</b>/${pages}</span><form class="bd-s" data-s="${k}"><input type="search" id="q-${k}" value="${esc(st.q)}" placeholder="제목이나 내용 검색" aria-label="게시판 검색"><button aria-label="검색">${searchIcon}</button></form></div>${body}${pager}`;
+  box.innerHTML=`<div class="bd-top"><span class="bd-count num">총 게시물 <b>${all.length}</b>건 · 쪽 <b>${st.p}</b>/${pages}</span><form class="bd-s" data-s="${k}"><input type="search" id="q-${k}" value="${esc(st.q)}" placeholder="제목이나 내용 검색" aria-label="게시판 검색"><button aria-label="검색">${searchIcon}</button></form>${u?`<a class="btn bd-w" href="#${k}-write">${k==='photo'?'사진 올리기':'글쓰기'}</a>`:''}</div>${u&&u.err?'<p class="bd-err">글을 다 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>':''}${body}${pager}`;
 }
 function boardView(k,id){
+  if(id==='write'&&UP[k])return boardWrite(k);
   const p=posts(k).find(x=>x.id===id),box=$('#bd-'+k);
+  if(!p&&UP[k]&&UP[k].list===null){box.innerHTML='<div class="bd-empty"><b>글을 불러오는 중입니다.</b></div>';return}
   if(!p){box.innerHTML=`<div class="bd-empty"><b>글을 찾을 수 없습니다.</b></div><div class="bd-acts"><a class="btn ghost" href="#${k}">목록</a></div>`;return}
   const link=p.link?`\n\n<a href="${p.link[1]}"${/^http/.test(p.link[1])?' target="_blank" rel="noopener"':''}>${p.link[0]}</a>`:'';
-  box.innerHTML=`<div class="art-h"><h3>${esc(p.title)}</h3><p class="num">${esc(p.author||p.name)} · ${p.date}</p></div>${p.img?`<img class="art-i" src="${p.img}" alt="${esc(p.title)}">`:''}${p.html?`<div class="art-b rich">${p.html}</div>`:`<div class="art-b">${esc(p.body)}${link}</div>`}<div class="bd-acts"><a class="btn" href="#${k}">목록</a></div>`;
+  box.innerHTML=`<div class="art-h"><h3>${esc(p.title)}</h3><p class="num">${esc(p.author||p.name)} · ${p.date}</p></div>${p.img?`<img class="art-i" src="${p.img}" alt="${esc(p.title)}">`:''}${p.html?`<div class="art-b rich">${p.html}</div>`:`<div class="art-b">${esc(p.body)}${link}</div>`}<div class="bd-acts">${p.user?'<button class="btn ghost" type="button" data-delopen>글 지우기</button>':''}<a class="btn" href="#${k}">목록</a></div>${p.user?`<form class="bd-del" data-del="${k}:${p.uid}" hidden><label>글 쓸 때 정한 비밀번호<input type="password" maxlength="30" required autocomplete="current-password"></label><button class="btn">지우기</button><p class="wr-msg" role="status"></p></form>`:''}`;
 }
 document.addEventListener('submit',async e=>{
   const f=e.target;
   if(f.dataset.s){e.preventDefault();const k=f.dataset.s;bstate[k].q=f.querySelector('input').value.trim();bstate[k].p=1;boardList(k);return}
+  if(f.dataset.w){e.preventDefault();submitPost(f);return}
+  if(f.dataset.del){e.preventDefault();delPost(f);return}
   if(f.id==='finderForm')e.preventDefault();
 });
 document.addEventListener('click',e=>{
   const pg=e.target.closest('[data-pg]');
   if(pg){const k=pg.closest('.panel').id.slice(3);bstate[k].p=+pg.dataset.pg;boardList(k);return}
+  if(e.target.closest('[data-delopen]')){const f=$('.bd-del');f.hidden=false;f.querySelector('input').focus();return}
   const z=e.target.closest('[data-zoom]');
   if(z){$('#zoomImg').src=IMG[z.dataset.zoom];$('#zoomImg').alt=z.getAttribute('aria-label');$('#zoom').showModal();return}
   if(!e.target.closest('.dd'))$$('.dd.open').forEach(d=>d.classList.remove('open'));
 });
 
 $('#zoomClose').onclick=()=>$('#zoom').close();
+document.addEventListener('change',e=>{
+  const i=e.target;if(i.name!=='photo'||!i.closest('.wr'))return;
+  const pv=i.closest('.wr').querySelector('.wr-pv'),f=i.files[0];
+  if(f){pv.src=URL.createObjectURL(f);pv.hidden=false}else pv.hidden=true;
+});
 
 /* 구성도 범례 */
 {
@@ -1124,7 +1234,10 @@ function route(){
   $$('.gnb a').forEach(a=>{a.classList.toggle('on',a.dataset.p===page||(a.dataset.g&&GROUPS.find(x=>x.name===a.dataset.g).items.includes(page)))});
   if(!home){
     $('#svT').textContent=PAGES[page].t;$('#svL').textContent=PAGES[page].l;crumb(page);
-    if(bstate[page]){if(!m)boardList(page);else boardView(page,m[2])}
+    if(bstate[page]){
+      const id=m?m[2]:null,show=()=>id?boardView(page,id):boardList(page);show();
+      if(UP[page]&&id!=='write'){const h=location.hash;loadUser(page).then(ch=>{if(ch&&location.hash===h)show()})}
+    }
   }
   document.title=home?'제20회 성남동 눈꽃축제 공식홈페이지':PAGES[page].t+' | 성남동 눈꽃축제';
   scrollTo({top:0,behavior:'auto'});
