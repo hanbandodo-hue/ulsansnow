@@ -432,6 +432,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
   .tt tbody th{white-space:normal;width:84px}
   .prog,.way,.leg{grid-template-columns:minmax(0,1fr)}
   .tag{font-size:12px;padding:2px 7px}
+  .tag.t-snow{left:15%!important;top:70%!important}
   .bd thead{display:none}
   .bd tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:0 10px;padding:12px 2px;border-bottom:1px solid var(--line)}
   .bd td{border:0;padding:0;text-align:left;font-size:15px;color:var(--muted)}
@@ -628,15 +629,15 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
   <div class="panel">
     <h3>행사장 구성도</h3>
     <figure class="lay" id="lay">
-      <img data-img="site" alt="성남동 행사장 구성도. 젊음의거리 서쪽에 부스 프로그램, 메가박스 앞에 트리숲, 만남의거리에 무대, 중앙길 아래에 눈사람 체험장이 있습니다.">
+      <img data-img="site" alt="성남동 행사장 구성도. 젊음의거리 서쪽에 부스 프로그램, 메가박스 앞에 트리숲, 만남의거리에 무대, 부스 프로그램 바로 뒤쪽에 눈사람 체험장이 있습니다.">
       <svg viewBox="0 60 1528 1120" aria-hidden="true">
         <path class="z z-fence" data-z="fence" d="M216 1095L606 1030M710 1000L1111 937"/>
         <path class="z z-booth" data-z="booth" d="M200 1064L646 988L650 1010L201 1087ZM625 876L656 872L659 882L625 886Z"/>
         <path class="z z-tree" data-z="tree" d="M864 921L953 904L957 943L872 957Z"/>
         <path class="z z-stage" data-z="stage" d="M628 894L664 888L668 904L629 910Z"/>
-        <path class="z z-snowman" data-z="snowman" d="M724 138L774 124L798 218L749 233Z"/>
+        <path class="z z-snowman" data-z="snowman" d="M175 960L322 935L335 1010L188 1035Z"/>
       </svg>
-      <span class="tag" style="left:60%;top:9%;background:var(--c-snowman)">눈사람 체험장</span>
+      <span class="tag t-snow" style="left:16.7%;top:75.4%;background:var(--c-snowman)">눈사람 체험장</span>
       <span class="tag" style="left:60%;top:71%;background:var(--c-tree)">트리숲</span>
       <span class="tag" style="left:36%;top:69%;background:var(--c-stage)">무대</span>
       <span class="tag" style="left:28%;top:80%;background:var(--c-booth)">부스 프로그램</span>
@@ -736,7 +737,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
           <tr><td>성남</td><td>중구 학성로 49-1</td><td class="num">267면</td></tr>
         </tbody>
       </table></div>
-      <p class="note" style="margin-top:12px">모두 24시간, 연중무휴, 카드 전용 무인 정산입니다. 성남 주차장은 눈사람 체험장 자리와 겹쳐 이용이 제한될 수 있습니다. 축제 기간에는 주변이 크게 붐비니 대중교통을 이용해 주세요.</p>
+      <p class="note" style="margin-top:12px">모두 24시간, 연중무휴, 카드 전용 무인 정산입니다. 축제 기간에는 주변이 크게 붐비니 대중교통을 이용해 주세요.</p>
     </div>
   </div>
 </div></section>
