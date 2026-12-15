@@ -174,10 +174,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.3;text-wrap:ba
 
 /* 갤러리 */
 .gal{background:var(--wine-deep)}
-.gal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
+.gal-grid{display:grid;align-items:start;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 18px}
 .gal-grid button{display:block;width:100%;padding:0;text-align:left;color:var(--snow)}
 .gal-grid img{width:100%;height:auto;border-radius:12px}
 .gal-grid b{display:block;margin-top:8px;font-weight:500;line-height:1.4}
+.gal-grid small{display:block;font-size:14px;font-weight:400;color:var(--paper)}
 .gal-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:24px}
 .gal-src{flex:1 1 320px;min-width:0;font-size:15px;color:var(--paper)}
 .gal-src a{color:var(--gold)}
@@ -380,6 +381,7 @@ table{border-collapse:collapse;width:100%}
 .ph-grid img{width:100%;height:auto;border-radius:10px}
 .ph-grid b{display:block;margin-top:6px;font-weight:500}
 .ph-grid small{color:var(--muted);font-size:14px}
+.ph-grid a.o img{aspect-ratio:3/2;object-fit:cover;object-position:50% 30%}
 .ph-grid a.u img{aspect-ratio:4/3;object-fit:cover}
 .bd-s{margin-left:auto}
 .bd-w{min-height:44px;padding:8px 18px}
@@ -463,6 +465,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
   .bd td.no{display:none}
   .gd dl{grid-template-columns:88px minmax(0,1fr)}
   .ph-grid,.gal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gal-grid button:nth-child(9){display:none}
   .dd{flex:1 1 0}
   .share{width:44px;height:44px}
 }
@@ -571,7 +574,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
     <div class="sec-head"><h2>축제갤러리</h2><p>지난해 축제 현장을 만나 보세요.</p></div>
     <div class="gal-grid" id="galGrid"></div>
     <div class="gal-foot">
-      <p class="gal-src">사진 출처: <a href="https://www.junggu.ulsan.kr/photo/" target="_blank" rel="noopener">울산광역시 중구청 사진(영상) 기록보관소</a> (공공누리 제4유형: 출처표시, 상업적 이용금지, 변경금지)</p>
+      <p class="gal-src">‘울산 중구청’ 표시 사진 출처: <a href="https://www.junggu.ulsan.kr/photo/" target="_blank" rel="noopener">울산광역시 중구청 사진(영상) 기록보관소</a> (공공누리 제4유형: 출처표시, 상업적 이용금지, 변경금지)</p>
       <a class="btn gold" href="#photo">사진게시판 가기</a>
     </div>
   </div></div>
@@ -842,7 +845,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
-const IMG={"choir_poster_add": "img/choir_poster_add.webp", "choir_qr": "img/choir_qr.png", "choir_result": "img/choir_result.webp", "gal_28525_0": "img/gal_28525_0.jpg", "gal_28527_0": "img/gal_28527_0.jpg", "gal_28527_1": "img/gal_28527_1.jpg", "gal_28527_2": "img/gal_28527_2.jpg", "gal_28528_0": "img/gal_28528_0.jpg", "gal_28528_2": "img/gal_28528_2.jpg", "map": "img/map.png", "orn_clock": "img/orn_clock.jpg", "orn_dome": "img/orn_dome.jpg", "orn_lamp": "img/orn_lamp.jpg", "orn_sled": "img/orn_sled.jpg", "orn_tree": "img/orn_tree.jpg", "pn_concept": "img/pn_concept.webp", "pn_cover": "img/pn_cover.webp", "pn_map": "img/pn_map.webp", "pn_snow": "img/pn_snow.webp", "pn_time": "img/pn_time.webp", "poster3": "img/poster3.webp", "site_map": "img/site_map.webp", "spot_poster": "img/spot_poster.webp"};
+const IMG={"choir_poster_add": "img/choir_poster_add.webp", "choir_qr": "img/choir_qr.png", "choir_result": "img/choir_result.webp", "gal_28525_0": "img/gal_28525_0.jpg", "gal_28527_0": "img/gal_28527_0.jpg", "gal_28527_1": "img/gal_28527_1.jpg", "gal_28527_2": "img/gal_28527_2.jpg", "gal_28528_0": "img/gal_28528_0.jpg", "gal_28528_2": "img/gal_28528_2.jpg", "map": "img/map.png", "orn_clock": "img/orn_clock.jpg", "orn_dome": "img/orn_dome.jpg", "orn_lamp": "img/orn_lamp.jpg", "orn_sled": "img/orn_sled.jpg", "orn_tree": "img/orn_tree.jpg", "ph25_01": "img/ph25_01.webp", "ph25_02": "img/ph25_02.webp", "ph25_03": "img/ph25_03.webp", "ph25_04": "img/ph25_04.webp", "ph25_05": "img/ph25_05.webp", "ph25_06": "img/ph25_06.webp", "ph25_07": "img/ph25_07.webp", "ph25_08": "img/ph25_08.webp", "ph25_09": "img/ph25_09.webp", "ph25_10": "img/ph25_10.webp", "pn_concept": "img/pn_concept.webp", "pn_cover": "img/pn_cover.webp", "pn_map": "img/pn_map.webp", "pn_snow": "img/pn_snow.webp", "pn_time": "img/pn_time.webp", "poster3": "img/poster3.webp", "site_map": "img/site_map.webp", "spot_poster": "img/spot_poster.webp"};
 
 const GROUPS=[
   {name:'축제소개',items:['overview']},
@@ -1031,12 +1034,25 @@ const NOTICES=[
   {id:'1',title:'제20회 성남동 눈꽃축제 일정 안내',author:'축제 사무국',date:'2026-10-31',body:'제20회 성남동 눈꽃축제가 2026년 12월 24일(목)부터 27일(일)까지 나흘 동안 열립니다.\n\n눈은 매일 오후 2시부터 내립니다. 24~26일은 밤 10시, 27일은 오후 6시까지입니다. 공연은 날마다 시작 시각이 다르니 축제일정표를 확인해 주세요.',link:['축제일정표 보기','#schedule']}
 ];
 const SRC_NOTE='지난해 제19회 축제 현장 사진입니다.\n\n출처: 울산광역시 중구청 사진(영상) 기록보관소\n공공누리 제4유형: 출처표시, 상업적 이용금지, 변경금지';
+/* 사무국이 준 지난해 사진 10장(2026-12-15). home=첫 화면 갤러리에 나오는 차례 */
+const GAL_OWN=[
+  {key:'ph25_05',title:'광장을 가득 메운 관객',date:'2025-12-24',home:1},
+  {key:'ph25_10',title:'산타와 함께한 밴드 공연',date:'2025-12-26',home:2},
+  {key:'ph25_06',title:'빨간 망토를 두른 무대 공연',date:'2025-12-24',home:4},
+  {key:'ph25_09',title:'휴대폰 불빛으로 물든 DJ 공연',date:'2025-12-25',home:5},
+  {key:'ph25_02',title:'무대를 달군 불꽃 공연',date:'2025-12-25',home:7},
+  {key:'ph25_07',title:'무대 앞에 모인 시민들',date:'2025-12-24',home:8},
+  {key:'ph25_04',title:'눈사람 옆에서 남긴 가족사진',date:'2025-12-24'},
+  {key:'ph25_08',title:'눈 내리는 무대 위의 공연',date:'2025-12-24'},
+  {key:'ph25_03',title:'눈발 속에서 부르는 노래',date:'2025-12-24'},
+  {key:'ph25_01',title:'트리 옆 DJ 공연',date:'2025-12-27'}
+].map((g,i)=>({...g,id:'p'+(i+1),img:IMG[g.key],name:'축제 사무국',body:'지난해 제19회 축제 현장 사진입니다.',official:true,own:true}));
 const GALLERY=[
-  {id:'g1',key:'gal_28528_2',title:'눈 내리는 밤의 트리 광장',ntt:28528},
-  {id:'g2',key:'gal_28528_0',title:'불빛 아래 눈사람 체험장',ntt:28528},
+  {id:'g1',key:'gal_28528_2',title:'눈 내리는 밤의 트리 광장',ntt:28528,home:3},
+  {id:'g2',key:'gal_28528_0',title:'불빛 아래 눈사람 체험장',ntt:28528,home:6},
   {id:'g3',key:'gal_28527_1',title:'목말 타고 보는 무대 공연',ntt:28527},
   {id:'g4',key:'gal_28525_0',title:'눈꽃 무대의 어린이 공연',ntt:28525},
-  {id:'g5',key:'gal_28527_2',title:'크리스마스 합창대회',ntt:28527},
+  {id:'g5',key:'gal_28527_2',title:'크리스마스 합창대회',ntt:28527,home:9},
   {id:'g6',key:'gal_28527_0',title:'화려한 영상 무대',ntt:28527}
 ].map(g=>({...g,img:IMG[g.key],name:'울산 중구청',date:'2025-12-27',body:SRC_NOTE,official:true,link:['원본 페이지 보기','https://www.junggu.ulsan.kr/photo/us/prg/photo/view.do?nttId='+g.ntt]}));
 /* 타임테이블 (2026-12-15 형 전광판 그림 기준): 시작, 끝, 이름, 덧붙임 */
@@ -1173,7 +1189,7 @@ async function loadUser(k,force){
   u.at=Date.now();
   return true;
 }
-const posts=k=>k==='notice'?NOTICES:k==='photo'?[...(UP.photo.list||[]),...GALLERY]:k==='free'?(UP.free.list||[]):[];
+const posts=k=>k==='notice'?NOTICES:k==='photo'?[...(UP.photo.list||[]),...GAL_OWN,...GALLERY]:k==='free'?(UP.free.list||[]):[];
 const WERR={too_many:'짧은 시간에 글을 여러 번 쓰셨어요. 10분 뒤에 다시 올려 주세요.',busy:'지금 글이 많이 몰렸어요. 잠시 뒤 다시 올려 주세요.',
   bad_words:'쓸 수 없는 말이나 주소(링크)가 들어 있어요. 고쳐서 다시 올려 주세요.',bad_name:'이름을 1~20자로 적어 주세요.',
   bad_name_official:'사무국·관리자처럼 운영하는 쪽으로 보이는 이름은 쓸 수 없어요.',bad_title:'제목을 1~60자로 적어 주세요.',
@@ -1237,19 +1253,19 @@ async function delPost(f){
   }catch{msg.textContent='지우지 못했어요. 잠시 뒤 다시 해 주세요.';btn.disabled=false}
 }
 const bstate={notice:{q:'',p:1},photo:{q:'',p:1},free:{q:'',p:1},review:{q:'',p:1}};
-const PER=10;
+const PER=10,perOf=k=>k==='photo'?12:PER;
 const searchIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.800-3.800"/></svg>';
 
 function boardList(k){
   const box=$('#bd-'+k),st=bstate[k],all=posts(k).filter(p=>!st.q||(p.title+p.body).includes(st.q));
-  const pages=Math.max(1,Math.ceil(all.length/PER));st.p=Math.min(st.p,pages);
-  const rows=all.slice((st.p-1)*PER,st.p*PER);
+  const pages=Math.max(1,Math.ceil(all.length/perOf(k)));st.p=Math.min(st.p,pages);
+  const rows=all.slice((st.p-1)*perOf(k),st.p*perOf(k));
   const u=UP[k];
   const empty=u&&u.list===null?'<div class="bd-empty"><b>글을 불러오는 중입니다.</b></div>':`<div class="bd-empty"><b>${st.q?'찾는 글이 없습니다.':'아직 글이 없습니다.'}</b>${st.q?'다른 검색어를 넣어 주세요.':u?'첫 글을 남겨 주세요.':'축제 이야기는 인스타그램 DM <a href="https://www.instagram.com/snowfestival_ulsan/" target="_blank" rel="noopener">@snowfestival_ulsan</a> 으로 들려주세요.'}</div>`;
   let body;
   if(!rows.length)body=empty;
-  else if(k==='photo')body=`<div class="ph-grid">${rows.map(p=>`<a href="#photo-${p.id}"${p.user?' class="u"':''}><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><b>${esc(p.title)}</b><small>${esc(p.name)} · ${p.date}</small></a>`).join('')}</div>`;
-  else body=`<table class="bd"><thead><tr><th>번호</th><th>제목</th><th>작성자</th><th>작성일</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td class="no num">${all.length-(st.p-1)*PER-i}</td><td class="tl"><a href="#${k}-${p.id}">${esc(p.title)}</a></td><td>${esc(p.author||p.name)}</td><td class="num">${p.date}</td></tr>`).join('')}</tbody></table>`;
+  else if(k==='photo')body=`<div class="ph-grid">${rows.map(p=>`<a href="#photo-${p.id}"${p.user?' class="u"':p.own?' class="o"':''}><img src="${p.img}" alt="${esc(p.title)}" loading="lazy"><b>${esc(p.title)}</b><small>${esc(p.name)} · ${p.date}</small></a>`).join('')}</div>`;
+  else body=`<table class="bd"><thead><tr><th>번호</th><th>제목</th><th>작성자</th><th>작성일</th></tr></thead><tbody>${rows.map((p,i)=>`<tr><td class="no num">${all.length-(st.p-1)*perOf(k)-i}</td><td class="tl"><a href="#${k}-${p.id}">${esc(p.title)}</a></td><td>${esc(p.author||p.name)}</td><td class="num">${p.date}</td></tr>`).join('')}</tbody></table>`;
   const pager=pages>1?`<div class="pager">${Array.from({length:pages},(_,i)=>`<button class="${i+1===st.p?'on':''}" data-pg="${i+1}">${i+1}</button>`).join('')}</div>`:'';
   box.innerHTML=`<div class="bd-top"><span class="bd-count num">총 게시물 <b>${all.length}</b>건 · 쪽 <b>${st.p}</b>/${pages}</span><form class="bd-s" data-s="${k}"><input type="search" id="q-${k}" value="${esc(st.q)}" placeholder="제목이나 내용 검색" aria-label="게시판 검색"><button aria-label="검색">${searchIcon}</button></form>${u?`<a class="btn bd-w" href="#${k}-write">${k==='photo'?'사진 올리기':'글쓰기'}</a>`:''}</div>${u&&u.err?'<p class="bd-err">글을 다 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</p>':''}${body}${pager}`;
 }
@@ -1332,7 +1348,7 @@ addEventListener('hashchange',route);
 $('.skip').addEventListener('click',e=>{e.preventDefault();$('#main').focus()});
 
 /* 처음 화면 갤러리 */
-$('#galGrid').innerHTML=GALLERY.map(g=>`<button data-zoom="${g.key}" aria-label="${g.title} 크게 보기"><img src="${g.img}" alt="${g.title}" loading="lazy"><b>${g.title}</b></button>`).join('');
+$('#galGrid').innerHTML=[...GAL_OWN,...GALLERY].filter(g=>g.home).sort((a,b)=>a.home-b.home).map(g=>`<button data-zoom="${g.key}" aria-label="${g.title} 크게 보기"><img src="${g.img}" alt="${g.title}" loading="lazy"><b>${g.title}${g.own?'':'<small>사진: 울산 중구청</small>'}</b></button>`).join('');
 
 /* 처음 화면 공지 */
 $('#recruit').hidden=!CHOIR_OPEN;
