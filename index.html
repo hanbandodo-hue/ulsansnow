@@ -165,12 +165,21 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.3;text-wrap:ba
 .orn small{font-size:15px;line-height:1.5;color:var(--paper)}
 
 /* 눈 내리는 시간 */
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:40px}
-.dayc{background:var(--wine-soft);border-radius:16px;padding:16px 18px}
-.dayc b{display:block;font-family:var(--display);font-weight:400;font-size:24px;color:var(--gold)}
-.dayc span{display:block;font-size:16px}
+.sc{--bar:linear-gradient(90deg,#f7d79f,#fffaf3);--on:var(--wine);--lab:var(--gold);--sub:var(--paper);--grid:rgba(248,238,224,.22);background:var(--wine-soft);border-radius:16px;padding:20px 24px 22px}
+.sc.lt{--bar:linear-gradient(90deg,#8f161e,#c22b33);--on:#fff;--lab:var(--wine);--sub:var(--muted);--grid:#dcc6b0;background:var(--paper)}
+.sc-x,.sc-r{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:center}
+.sc-x>div{grid-column:2;display:flex;justify-content:space-between;font-size:15px;color:var(--sub);line-height:1.4;padding-bottom:6px}
+.sc-x span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.sc-x,.sc-r{padding-right:22px}
+.sc-d b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25;color:var(--lab)}
+.sc-d small{display:block;font-size:15px;line-height:1.35;color:var(--sub)}
+.sc-t{padding-block:9px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 25%);border-right:1px solid var(--grid)}
+.sc-b{display:flex;align-items:center;justify-content:center;gap:.5em;height:46px;border-radius:12px;background:var(--bar);color:var(--on);font-weight:700;font-size:17px;white-space:nowrap}
+.sc-b i{font-style:normal;font-weight:500;font-size:.9em}
+.sc-d i{display:none;font-style:normal}
+@media (max-width:640px){.sc{padding:16px 14px 18px}.sc-x,.sc-r{grid-template-columns:minmax(0,1fr);padding-inline:12px}.sc-x>div{grid-column:1;font-size:14px}.sc-d{display:flex;align-items:baseline;gap:8px;padding-top:8px}.sc-d b{font-size:19px}.sc-t{padding-block:5px}.sc-b{height:40px;font-size:15px}.sc-b i{display:none}.sc-d i{display:inline}}
 .days-t{margin-top:44px;font-size:24px;color:var(--snow)}
-.days-t+.days{margin-top:14px}
+.days-t+div{margin-top:14px}
 
 /* 갤러리 */
 .gal{background:var(--wine-deep)}
@@ -440,7 +449,6 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
   .orns{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
   .lights,.orn::before{display:none}
   .orn{padding-top:14px}
-  .days{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ov{grid-template-columns:minmax(0,1fr)}
   .ov img{width:200px;margin-inline:auto;grid-row:1}
   .dtabs{display:flex}
@@ -562,12 +570,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
       </div>
     </div>
     <h2 class="days-t">눈 내리는 시간</h2>
-    <div class="days">
-      <div class="dayc"><b class="num">12.24 목</b><span>오후 2시 시작</span><span>밤 10시 종료</span></div>
-      <div class="dayc"><b class="num">12.25 금</b><span>오후 2시 시작</span><span>밤 10시 종료</span></div>
-      <div class="dayc"><b class="num">12.26 토</b><span>오후 2시 시작</span><span>밤 10시 종료</span></div>
-      <div class="dayc"><b class="num">12.27 일</b><span>오후 2시 시작</span><span>오후 6시 종료</span></div>
-    </div>
+    <div data-snow="dk"></div>
   </div></div>
 
   <div class="sec gal"><div class="wrap">
@@ -702,6 +705,10 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
         <li>판매·체험 부스는 매일 10:00~18:00에 운영합니다.</li>
       </ul>
       <div class="acts"><button class="btn ghost" data-zoom="pn_time" aria-label="타임테이블 그림 크게 보기">타임테이블 그림으로 보기</button></div>
+    </div>
+    <div>
+      <h3>눈 내리는 시간</h3>
+      <div data-snow="lt"></div>
     </div>
     <div>
       <h3>프로그램</h3>
@@ -1000,10 +1007,14 @@ const CHOIR_RESULT_HTML=`<p class="lead">🎄 크리스마스 합창 경연대�
 <ul class="bul"><li>청춘문화기획단 조직국장 010-2208-5744</li></ul>
 <p class="sign">주최·주관: 청춘문화기획단</p>
 <div class="apply"><a class="btn ghost" href="#notice-6">참가팀 모집 공고 다시 보기</a></div>`;
+/* 눈 내리는 시간: 이 한 줄만 고치면 첫 화면·일정표·공지 표가 함께 바뀐다 (표 눈금 14~22시) */
+const SNOW_T=['14:00~22:00','14:00~22:00','14:00~22:00','14:00~18:00'];
+const snowChart=k=>`<div class="sc ${k}"><div class="sc-x num" aria-hidden="true"><div>${[14,16,18,20,22].map(h=>`<span>${h}:00</span>`).join('')}</div></div>${[['12/24 (목)','개막일'],['12/25 (금)','크리스마스'],['12/26 (토)','합창대회'],['12/27 (일)','피날레']].map(([d,n],i)=>{const [a,b]=SNOW_T[i].split('~').map(v=>+v.slice(0,2)+v.slice(3)/60);return `<div class="sc-r"><div class="sc-d"><b class="num">${d}</b><small>${n}<i> · ${b-a}시간</i></small></div><div class="sc-t"><div class="sc-b num" style="margin-left:${(a-14)/8*100}%;width:${(b-a)/8*100}%">${SNOW_T[i]}<i>${b-a}시간</i></div></div></div>`}).join('')}</div>`;
+document.querySelectorAll('[data-snow]').forEach(e=>e.innerHTML=snowChart(e.dataset.snow));
 const INFO_HTML=`<p class="lead">🎄 제20회 성남동 눈꽃축제 타임테이블과 행사장 배치도가 나왔습니다</p>
 <p>올해 축제는 <b>호두까기 인형 컨셉의 크리스마스 선물</b>입니다. 눈꽃 연출을 업그레이드해 더 풍성하고 화려해졌습니다.</p>
 <h4>❄️ 눈 내리는 시간</h4>
-<ul class="bul"><li><b>12월 24일(목)~26일(토):</b> 14:00~22:00</li><li><b>12월 27일(일):</b> 14:00~18:00</li></ul>
+${snowChart('lt')}
 <h4>🎶 타임테이블</h4>
 <button class="rich-img pn" data-zoom="pn_time" aria-label="타임테이블 크게 보기"><img src="${IMG['pn_time']}" alt="제20회 성남동 눈꽃축제 타임테이블. 글로 된 내용은 축제일정표에 있습니다" loading="lazy"></button>
 <ul class="bul"><li><b>개막식:</b> 12월 24일(목) 19:00, 메인무대</li><li>타임테이블은 현장 상황과 기상 조건에 따라 일부 바뀔 수 있습니다.</li></ul>
@@ -1035,7 +1046,6 @@ const GALLERY=[
   {id:'g6',key:'gal_28527_0',title:'화려한 영상 무대',ntt:28527}
 ].map(g=>({...g,img:IMG[g.key],name:'울산 중구청',date:'2025-12-27',body:SRC_NOTE,official:true,link:['원본 페이지 보기','https://www.junggu.ulsan.kr/photo/us/prg/photo/view.do?nttId='+g.ntt]}));
 /* 타임테이블 (2026-12-15 형 전광판 그림 기준): 시작, 끝, 이름, 덧붙임 */
-const SNOW_T=['14:00~22:00','14:00~22:00','14:00~22:00','14:00~18:00'];
 const TT=[
   [['17:30','18:00','성남동 거리 노래방'],['18:00','18:30','청소년 댄스팀 / 어린이 캐롤 합창단'],['18:30','19:00','윈터 버블 매직쇼'],['19:00','19:30','개막식'],['19:30','20:00','힙합공연 / DJ EDM']],
   [['14:00','15:00','성남동 거리 노래방'],['15:00','16:30','청년 크루 합동공연','댄스 크루 AZ, 밴드 크루 소랫나루, 힙합 크루 케이던스'],['16:30','17:00','윈터 매직쇼'],['18:00','18:30','베리베리 공연'],['18:30','19:00','선셋온더 브릿지 공연'],['19:00','20:00','겨울 K팝 메들리','10만 틱톡커 예후']],
