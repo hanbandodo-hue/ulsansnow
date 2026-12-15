@@ -172,12 +172,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.3;text-wrap:ba
 .sc-x span{width:0;display:flex;justify-content:center;white-space:nowrap}
 .sc-x,.sc-r{padding-right:22px}
 .sc-d b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.25;color:var(--lab)}
-.sc-d small{display:block;font-size:15px;line-height:1.35;color:var(--sub)}
+.sc-d small{display:none;font-size:15px;line-height:1.35;color:var(--sub)}
 .sc-t{padding-block:9px;background:repeating-linear-gradient(90deg,var(--grid) 0 1px,transparent 1px 25%);border-right:1px solid var(--grid)}
 .sc-b{display:flex;align-items:center;justify-content:center;gap:.5em;height:46px;border-radius:12px;background:var(--bar);color:var(--on);font-weight:700;font-size:17px;white-space:nowrap}
 .sc-b i{font-style:normal;font-weight:500;font-size:.9em}
-.sc-d i{display:none;font-style:normal}
-@media (max-width:640px){.sc{padding:16px 14px 18px}.sc-x,.sc-r{grid-template-columns:minmax(0,1fr);padding-inline:12px}.sc-x>div{grid-column:1;font-size:14px}.sc-d{display:flex;align-items:baseline;gap:8px;padding-top:8px}.sc-d b{font-size:19px}.sc-t{padding-block:5px}.sc-b{height:40px;font-size:15px}.sc-b i{display:none}.sc-d i{display:inline}}
+@media (max-width:640px){.sc{padding:16px 14px 18px}.sc-x,.sc-r{grid-template-columns:minmax(0,1fr);padding-inline:12px}.sc-x>div{grid-column:1;font-size:14px}.sc-d{display:flex;align-items:baseline;gap:8px;padding-top:8px}.sc-d b{font-size:19px}.sc-t{padding-block:5px}.sc-b{height:40px;font-size:15px}.sc-b i{display:none}.sc-d small{display:block}}
 .days-t{margin-top:44px;font-size:24px;color:var(--snow)}
 .days-t+div{margin-top:14px}
 
@@ -1009,7 +1008,7 @@ const CHOIR_RESULT_HTML=`<p class="lead">🎄 크리스마스 합창 경연대�
 <div class="apply"><a class="btn ghost" href="#notice-6">참가팀 모집 공고 다시 보기</a></div>`;
 /* 눈 내리는 시간: 이 한 줄만 고치면 첫 화면·일정표·공지 표가 함께 바뀐다 (표 눈금 14~22시) */
 const SNOW_T=['14:00~22:00','14:00~22:00','14:00~22:00','14:00~18:00'];
-const snowChart=k=>`<div class="sc ${k}"><div class="sc-x num" aria-hidden="true"><div>${[14,16,18,20,22].map(h=>`<span>${h}:00</span>`).join('')}</div></div>${[['12/24 (목)','개막일'],['12/25 (금)','크리스마스'],['12/26 (토)','합창대회'],['12/27 (일)','피날레']].map(([d,n],i)=>{const [a,b]=SNOW_T[i].split('~').map(v=>+v.slice(0,2)+v.slice(3)/60);return `<div class="sc-r"><div class="sc-d"><b class="num">${d}</b><small>${n}<i> · ${b-a}시간</i></small></div><div class="sc-t"><div class="sc-b num" style="margin-left:${(a-14)/8*100}%;width:${(b-a)/8*100}%">${SNOW_T[i]}<i>${b-a}시간</i></div></div></div>`}).join('')}</div>`;
+const snowChart=k=>`<div class="sc ${k}"><div class="sc-x num" aria-hidden="true"><div>${[14,16,18,20,22].map(h=>`<span>${h}:00</span>`).join('')}</div></div>${['12/24 (목)','12/25 (금)','12/26 (토)','12/27 (일)'].map((d,i)=>{const [a,b]=SNOW_T[i].split('~').map(v=>+v.slice(0,2)+v.slice(3)/60);return `<div class="sc-r"><div class="sc-d"><b class="num">${d}</b><small>${b-a}시간</small></div><div class="sc-t"><div class="sc-b num" style="margin-left:${(a-14)/8*100}%;width:${(b-a)/8*100}%">${SNOW_T[i]}<i>${b-a}시간</i></div></div></div>`}).join('')}</div>`;
 document.querySelectorAll('[data-snow]').forEach(e=>e.innerHTML=snowChart(e.dataset.snow));
 const INFO_HTML=`<p class="lead">🎄 제20회 성남동 눈꽃축제 타임테이블과 행사장 배치도가 나왔습니다</p>
 <p>올해 축제는 <b>호두까기 인형 컨셉의 크리스마스 선물</b>입니다. 눈꽃 연출을 업그레이드해 더 풍성하고 화려해졌습니다.</p>
