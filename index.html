@@ -845,7 +845,7 @@ dialog::backdrop{background:rgba(30,5,8,.86)}
 <div class="toast" id="toast" hidden role="status"></div>
 
 <script>
-const IMG={"choir_poster_add": "img/choir_poster_add.webp", "choir_qr": "img/choir_qr.png", "choir_result": "img/choir_result.webp", "gal_28525_0": "img/gal_28525_0.jpg", "gal_28527_0": "img/gal_28527_0.jpg", "gal_28527_1": "img/gal_28527_1.jpg", "gal_28527_2": "img/gal_28527_2.jpg", "gal_28528_0": "img/gal_28528_0.jpg", "gal_28528_2": "img/gal_28528_2.jpg", "map": "img/map.png", "orn_clock": "img/orn_clock.jpg", "orn_dome": "img/orn_dome.jpg", "orn_lamp": "img/orn_lamp.jpg", "orn_sled": "img/orn_sled.jpg", "orn_tree": "img/orn_tree.jpg", "ph25_01": "img/ph25_01.webp", "ph25_02": "img/ph25_02.webp", "ph25_03": "img/ph25_03.webp", "ph25_04": "img/ph25_04.webp", "ph25_05": "img/ph25_05.webp", "ph25_06": "img/ph25_06.webp", "ph25_07": "img/ph25_07.webp", "ph25_08": "img/ph25_08.webp", "ph25_09": "img/ph25_09.webp", "ph25_10": "img/ph25_10.webp", "pn_concept": "img/pn_concept.webp", "pn_cover": "img/pn_cover.webp", "pn_map": "img/pn_map.webp", "pn_snow": "img/pn_snow.webp", "pn_time": "img/pn_time.webp", "poster3": "img/poster3.webp", "site_map": "img/site_map.webp", "spot_poster": "img/spot_poster.webp"};
+const IMG={"choir_poster_add": "img/choir_poster_add.webp", "choir_qr": "img/choir_qr.png", "choir_result": "img/choir_result.webp", "gal_28525_0": "img/gal_28525_0.jpg", "gal_28527_0": "img/gal_28527_0.jpg", "gal_28527_1": "img/gal_28527_1.jpg", "gal_28527_2": "img/gal_28527_2.jpg", "gal_28528_0": "img/gal_28528_0.jpg", "gal_28528_2": "img/gal_28528_2.jpg", "map": "img/map.png", "orn_clock": "img/orn_clock.jpg", "orn_dome": "img/orn_dome.jpg", "orn_lamp": "img/orn_lamp.jpg", "orn_sled": "img/orn_sled.jpg", "orn_tree": "img/orn_tree.jpg", "ph25_01": "img/ph25_01.webp", "ph25_02": "img/ph25_02.webp", "ph25_03": "img/ph25_03.webp", "ph25_04": "img/ph25_04.webp", "ph25_05": "img/ph25_05.webp", "ph25_06": "img/ph25_06.webp", "ph25_07": "img/ph25_07.webp", "ph25_08": "img/ph25_08.webp", "ph25_09": "img/ph25_09.webp", "ph25_10": "img/ph25_10.webp", "pn_concept": "img/pn_concept.webp", "pn_cover": "img/pn_cover.webp", "pn_map": "img/pn_map.webp", "pn_snow": "img/pn_snow.webp", "pn_time": "img/pn_time.webp", "pn_volunteer": "img/pn_volunteer.webp", "poster3": "img/poster3.webp", "site_map": "img/site_map.webp", "spot_poster": "img/spot_poster.webp"};
 
 const GROUPS=[
   {name:'축제소개',items:['overview']},
@@ -1020,7 +1020,16 @@ ${snowChart('lt')}
 <button class="rich-img pn" data-zoom="pn_map" aria-label="행사장 배치도 크게 보기"><img src="${IMG['pn_map']}" alt="행사장 배치도. 글로 된 내용은 축제안내에 있습니다" loading="lazy"></button>
 <ul class="bul"><li><b>메인무대:</b> 구 중부소방서 앞</li><li><b>눈사람 체험장:</b> 구 KT 광장</li><li><b>트리숲:</b> 메가박스 광장</li><li><b>눈꽃마켓:</b> 젊음의거리 및 문화의거리 일대</li><li><b>먹거리야장·먹거리부스:</b> 젊음의거리 서쪽</li></ul>
 <div class="apply"><a class="btn gold" href="#guide">행사장 배치도 보기</a></div>`;
+/* 자원봉사자 모집 (형 12/16, 글은 형이 준 그대로) */
+const VOL_HTML=`<p class="lead">🎄 제20회 성남동 눈꽃축제 🎄</p>
+<button class="rich-img" data-zoom="pn_volunteer" aria-label="자원봉사자 모집 포스터 크게 보기"><img src="${IMG['pn_volunteer']}" alt="제20회 성남동 눈꽃축제 자원봉사하고 선물 받아가자! 포스터" loading="lazy"></button>
+<p><b>자원봉사하고 선물 받아가자!</b><br>하얀 눈꽃이 내리는 겨울 축제,<br>성남동 눈꽃축제에서 함께할 자원봉사자를 모집합니다!</p>
+<p>✨ 봉사활동도 하고 특별한 선물도 받아가세요!</p>
+<h4>📍 봉사활동 안내</h4>
+<ul class="bul"><li><b>활동내용:</b> 축제 방문객 안내 및 인파 통제, 행사장 질서유지</li><li><b>활동장소:</b> 성남동 눈꽃축제 행사장</li><li><b>활동혜택:</b> 자원봉사 시간 인정 및 감사 선물 증정</li><li><b>모집대상:</b> 축제에 함께하고 싶은 누구나</li></ul>
+<p>🎁 여러분의 따뜻한 참여가 더욱 즐거운 축제를 만듭니다!<br>친구와 함께 참여하고 선물도 받아가세요!</p>`;
 const NOTICES=[
+  {id:'12',title:'제20회 성남동 눈꽃축제 자원봉사자 모집 안내',author:'축제 사무국',date:'2026-12-16',html:VOL_HTML,body:VOL_HTML.replace(/<[^>]+>/g,' ')},
   {id:'11',title:'제20회 성남동 눈꽃축제 타임테이블·행사장 배치도·눈 내리는 시간 안내',author:'축제 사무국',date:'2026-12-15',html:INFO_HTML,body:INFO_HTML.replace(/<[^>]+>/g,' ')},
   {id:'10',title:'제20회 성남동 눈꽃축제 크리스마스 합창 경연대회 예선 심사 결과(본선 진출팀) 안내',author:'축제 사무국',date:'2026-12-10',html:CHOIR_RESULT_HTML,body:CHOIR_RESULT_HTML.replace(/<[^>]+>/g,' ')},
   {id:'6',title:'제20회 성남동 눈꽃축제 크리스마스 합창 경연대회 참가팀 추가모집 안내',author:'축제 사무국',date:'2026-11-28',html:CHOIR_HTML,body:CHOIR_HTML.replace(/<[^>]+>/g,' ')},
